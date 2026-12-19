@@ -11,6 +11,18 @@ def make_service(capacity=2, learners=None):
     return EnrollmentService(CourseOffering("COURSE-101", capacity), learners)
 
 
+def test_constructor_rejects_duplicate_learner_ids():
+    learners = [Learner("L1"), Learner("L1")]
+    with pytest.raises(ValueError, match="Duplicate learner ID"):
+        make_service(learners=learners)
+
+
+def test_constructor_rejects_blank_learner_ids():
+    learners = [Learner(" ")]
+    with pytest.raises(ValueError, match="non-empty strings"):
+        make_service(learners=learners)
+
+
 def test_enroll_when_capacity_available():
     service = make_service(capacity=2)
     assert service.enroll("L1") is EnrollmentStatus.ENROLLED
