@@ -32,5 +32,23 @@ Record where AI assistance was used, what was accepted or changed, and how the r
 ## Environment note
 The tests were run with Python 3.13.5 and pytest 9.0.2 in the assistant's working environment. Re-run the documented commands on the candidate's machine before submission and update this record if results differ.
 
+## Activity 3: Defensive input validation review
+**Prompt summary:** Review the constructor for invalid learner definitions that could silently corrupt the learner lookup map.
+
+**AI contribution:** Identified that duplicate learner IDs would be silently overwritten when the input iterable was converted to a dictionary, and that blank IDs were not rejected at construction time.
+
+**Decision:** Accepted a small defensive improvement: validate each learner ID as a non-empty string and reject duplicate IDs before creating the lookup map.
+
+**Files informed:** `src/enrollment.py`, `tests/test_enrollment.py`, and `docs/design-specification.md`.
+
+**Verification status:** Added two focused tests for duplicate and blank learner IDs. These new tests have been committed but must still be run on the candidate's Windows machine. The previously reported 10-test run was successful before this additional change; do not report the expanded suite as passing until re-run.
+
+## Candidate-machine verification (2026-12-19)
+- Environment: Windows (win32), Python 3.15.2, pytest 9.2.0.
+- Commands executed before the defensive validation change: `py -3.15 -m pytest -v` and `py -3.15 run.py`.
+- Test result before the new tests: **10 passed in 0.18 seconds** (also repeated as 10 passed in 0.09 seconds).
+- CLI result: successful; L1 and L2 enrolled, L3 and L4 waitlisted, and L3 was promoted after L1 dropped. Final enrolled list: L2/L3; waitlist: L4.
+- Evidence: candidate supplied terminal screenshots showing dependency installation, test results, and CLI output. Retain these screenshots with the assessment.
+
 ## Integrity note
 Do not claim that AI-generated code was independently verified until the commands above have actually been run. Add any further prompts, tool usage, accepted edits, rejected suggestions, and file impacts before sharing this record with the employer.
