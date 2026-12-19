@@ -27,7 +27,16 @@ class EnrollmentService:
 
     def __init__(self, offering: CourseOffering, learners: Iterable[Learner]):
         self.offering = offering
-        self.learners = {learner.learner_id: learner for learner in learners}
+        learner_records = list(learners)
+        learner_map: dict[str, Learner] = {}
+        for learner in learner_records:
+            learner_id = learner.learner_id
+            if not isinstance(learner_id, str) or not learner_id.strip():
+                raise ValueError("Learner IDs must be non-empty strings")
+            if learner_id in learner_map:
+                raise ValueError(f"Duplicate learner ID: {learner_id}")
+            learner_map[learner_id] = learner
+        self.learners = learner_map
         self._lock = RLock()
         self._validate_initial_state()
 
