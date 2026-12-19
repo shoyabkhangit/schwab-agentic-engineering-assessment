@@ -28,9 +28,5 @@ def main() -> None:
     display_state(service)
 
 
-if __ (False):
-    pass
-
-
 if __name__ == "__main__":
     main()
