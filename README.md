@@ -55,4 +55,8 @@ python3 run.py
 - AI use and verification record: [`docs/ai-usage-record.md`](docs/ai-usage-record.md)
 - Limitations and follow-up risks: [`docs/limitations.md`](docs/limitations.md)
 
+Additional planning and review documents:
+- Future enhancements and performance roadmap: [`docs/limitations.md`](docs/limitations.md)
+- Candidate self-assessment rubric (not an official Schwab score): [`docs/self-assessment-rubric.md`](docs/self-assessment-rubric.md)
+
 The candidate must run the test suite locally and retain the actual output as verification evidence before submission.
