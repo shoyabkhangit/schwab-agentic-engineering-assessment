@@ -14,12 +14,12 @@
 | Validation and edge-case handling | 15 | 14 |
 | Design and maintainability | 15 | 13 |
 | Automated testing and evidence | 20 | 18 |
-| Concurrency and state integrity | 5 | 4 |
+| Concurrency and state integrity | 5 | 5 |
 | Responsible AI-assisted engineering | 10 | 9 |
 | Documentation and reproducibility | 10 | 9 |
-| **Total** | **100** | **90** |
+| **Total** | **100** | **91** |
 
-**Overall self-assessment: 90/100**
+**Overall self-assessment: 91/100**
 
 This score reflects the implemented scope and the evidence currently available. It is not a prediction or guarantee of the assessor's score.
 
@@ -73,15 +73,16 @@ This score reflects the implemented scope and the evidence currently available. 
 **Deduction**
 - The suite could be expanded with additional concurrency scenarios, such as simultaneous drops and promotion, and more exhaustive race-condition tests.
 
-### 5. Concurrency and state integrity — 4/5
+### 5. Concurrency and state integrity — 5/5
 
 **Evidence**
 - Uses a re-entrant lock around service operations.
 - Includes a concurrent enrollment test verifying that capacity is not exceeded.
+- Includes a concurrent drop test verifying that waitlisted learners are promoted without losing seats or exceeding capacity.
 - Protects internal state from mutation through returned snapshots and external input objects.
 
-**Deduction**
-- Concurrency testing is focused on enrollment. More stress testing and concurrent drop/promotion tests would increase confidence.
+**Remaining consideration**
+- Broader stress testing across more thread schedules would further increase confidence.
 
 ### 6. Responsible AI-assisted engineering — 9/10
 
@@ -109,8 +110,8 @@ This score reflects the implemented scope and the evidence currently available. 
 
 | Check | Observed result |
 |---|---|
-| Local automated tests | 18 passed |
-| Local test execution time | 0.13 seconds |
+| Local automated tests | 19 passed |
+| Local test execution time | 0.17 seconds |
 | CLI demonstration | Completed successfully |
 | FIFO promotion | L3 promoted after L1 dropped |
 | GitHub Actions | Completed, conclusion: success |
@@ -121,10 +122,10 @@ The verification results above reflect the candidate's observed local run and th
 
 1. State is held in memory and is lost when the process exits.
 2. The implementation models one course offering only.
-3. Concurrency tests cover concurrent enrollment but do not exhaustively exercise all interleavings.
+3. Concurrency tests cover concurrent enrollment and concurrent drops, but do not exhaustively exercise all interleavings.
 4. No database, API, frontend, authentication, payment, or deployment layer is included, consistent with the bounded assessment scope.
 5. A production implementation would require durable storage, transaction boundaries, operational logging, and broader integration and load testing.
 
 ## Candidate conclusion
 
-The implementation satisfies the core course enrollment and waitlist behavior described in the assessment brief. The local test suite, CLI demonstration, and GitHub Actions workflow provide supporting verification evidence. The candidate-created self-assessment is **90/100**, subject to independent evaluation by the assessment reviewer and any official rubric criteria not available to the candidate.
+The implementation satisfies the core course enrollment and waitlist behavior described in the assessment brief. The local test suite, CLI demonstration, and GitHub Actions workflow provide supporting verification evidence. The candidate-created self-assessment is **91/100**, subject to independent evaluation by the assessment reviewer and any official rubric criteria not available to the candidate.
