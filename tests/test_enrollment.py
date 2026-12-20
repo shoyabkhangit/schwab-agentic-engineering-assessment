@@ -185,3 +185,38 @@ def test_concurrent_enrollments_never_exceed_capacity():
     assert len(state["enrolled"]) == 3
     assert len(state["waitlist"]) == 17
     assert len(set(state["enrolled"] + state["waitlist"])) == 20
+
+
+def test_concurrent_drops_promote_waitlisted_learners_without_losing_seats():
+    learners = [Learner(f"L{i}") for i in range(1, 5)]
+    service = make_service(capacity=2, learners=learners)
+    service.enroll("L1")
+    service.enroll("L2")
+    service.enroll("L3")
+    service.enroll("L4")
+
+    barrier = threading.Barrier(2)
+    errors = []
+
+    def worker(learner_id):
+        try:
+            barrier.wait(timeout=5)
+            service.drop(learner_id)
+        except Exception as exc:
+            errors.append(exc)
+
+    threads = [
+        threading.Thread(target=worker, args=("L1",)),
+        threading.Thread(target=worker, args=("L2",)),
+    ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=5)
+
+    assert all(not thread.is_alive() for thread in threads)
+    state = service.snapshot()
+    assert not errors
+    assert set(state["enrolled"]) == {"L3", "L4"}
+    assert state["waitlist"] == []
+    assert state["available_seats"] == 0
